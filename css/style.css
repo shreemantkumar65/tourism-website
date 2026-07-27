@@ -429,7 +429,8 @@ section {
 }
 
 #about_us {
-  background: url("https://awe365.com/wp-content/uploads/2013/07/adventure-sports-hang-gliding-flickrcc-image-by-Steve-Slater.jpg");
+  background: linear-gradient(var(--c-scrim), var(--c-scrim)),
+    url("https://awe365.com/wp-content/uploads/2013/07/adventure-sports-hang-gliding-flickrcc-image-by-Steve-Slater.jpg");
   width: 100%;
   height: 630px;
   background-repeat: no-repeat;
@@ -461,7 +462,7 @@ section {
 
 #about_us p {
   width: 43em;
-  color: white;
+  color: var(--c-on-photo-text);
   text-align: justify;
   padding-top: 14em;
   font-family: "Work Sans", sans-serif;
@@ -471,7 +472,7 @@ section {
 #about_us p::first-letter {
   padding-left: 47px;
   font-size: 55px;
-  color: #fc036b;
+  color: var(--c-on-photo-accent);
 }
 
 /* Contributors */
@@ -484,14 +485,15 @@ section {
   flex-wrap: wrap;
   width: 100%;
   min-height: 100vh;
-  background-color: #000;
+  background-color: var(--c-bg);
   font-family: "Montserrat", sans-serif;
 }
 
 .concard {
-  background-color: #ffff;
+  background-color: var(--c-surface);
+  border: 1px solid var(--c-border);
   padding: 0.2em 0.5em;
-  color: #222;
+  color: var(--c-text);
   height: 12em;
   width: 10em;
   border-radius: 5px;
@@ -502,9 +504,9 @@ section {
   justify-content: center;
 }
 .concard:hover {
-  background-color: #fb036b;
-  border-bottom: 5px solid #fff;
-  color: #fff;
+  background-color: var(--c-accent);
+  border-bottom: 5px solid var(--c-accent-hover);
+  color: var(--c-accent-fg);
   transform: translateY(-7.5px);
   transition: background-color 0.5s ease, transform 1s ease,
     border-bottom 0.5s ease 0.2s;
@@ -530,7 +532,7 @@ section {
 }
 .logolink img {
   border-radius: 100%;
-  background-color: #ffff;
+  background-color: var(--c-surface);
 }
 .logolink .github-logo {
   width: 100%;
@@ -565,13 +567,13 @@ form {
 .cbox-line {
   width: 20%;
   height: 0.2em;
-  background-color: #fb036b;
+  background-color: var(--c-accent);
   margin-bottom: 3em;
   margin-top: 1em;
 }
 
 .c_boxx a p {
-  color: white;
+  color: var(--c-accent-fg);
   font-size: 1em;
   font-weight: 100;
   padding: 1rem;
@@ -582,19 +584,19 @@ form {
   padding: 1em;
   margin-bottom: 2em;
   padding-left: 2em;
-  border: 0.1em solid #fc036b;
-  background-color: #fc036b;
-  color: white;
+  border: 0.1em solid var(--c-accent);
+  background-color: var(--c-accent);
+  color: var(--c-accent-fg);
   display: flex;
   border-radius: 2em;
   align-items: center;
-  border: #fc036b 0.1em solid;
+  border: var(--c-accent) 0.1em solid;
   font-size: 1em;
 }
 
 .c_boxx a:hover {
-  background-color: white;
-  color: #fc036b;
+  background-color: var(--c-surface);
+  color: var(--c-accent-hover);
   transition: all 0.5s ease;
 }
 
@@ -609,9 +611,26 @@ select,
 textarea {
   width: 100%;
   padding: 12px;
-  border: 1px solid #ccc;
+  border: 1px solid var(--c-control-border);
   border-radius: 4px;
   resize: vertical;
+  background-color: var(--c-control-fill);
+  color: var(--c-text);
+}
+
+input[type="text"]::placeholder,
+textarea::placeholder {
+  color: var(--c-muted);
+}
+
+input[type="text"]:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+input[type="submit"]:focus-visible,
+.ctn:focus-visible,
+.nav-links li a:focus-visible {
+  outline: 2px solid var(--c-focus-ring);
+  outline-offset: 2px;
 }
 
 label {
@@ -620,10 +639,10 @@ label {
 }
 
 input[type="submit"] {
-  background-color: #fc036b;
-  color: whitesmoke;
+  background-color: var(--c-accent);
+  color: var(--c-accent-fg);
   padding: 12px 50px;
-  border: 2px solid #fc036b;
+  border: 2px solid var(--c-accent);
   border-radius: 100vmax;
   cursor: pointer;
   font-family: var(--ff-montserrat);
@@ -631,12 +650,12 @@ input[type="submit"] {
 }
 
 input[type="submit"]:hover {
-  background-color: whitesmoke;
-  color: #fc036b;
+  background-color: var(--c-accent-hover);
+  color: var(--c-accent-fg);
 }
 
 .cform {
-  background-color: #222;
+  background-color: var(--c-surface);
   padding: 1em;
   border-radius: 0.5rem;
 }
@@ -661,7 +680,7 @@ input[type="submit"]:hover {
   width: 20%;
   display: block;
   height: 1em;
-  border-bottom: 3px solid #fc036b;
+  border-bottom: 3px solid var(--c-accent);
 }
 
 .ccol-left {
@@ -693,7 +712,7 @@ input[type="submit"]:hover {
 
 .crow-s {
   margin: 1em;
-  color: #fc036b;
+  color: var(--c-accent);
 }
 
 /* footer */
@@ -702,19 +721,20 @@ input[type="submit"]:hover {
   min-height: 100px;
   padding: 20px 80px;
   margin: 0;
-  background: #222;
+  background: var(--c-footer);
   text-align: center;
+  border-top: 1px solid var(--c-border);
 }
 
 .footer p {
-  color: whitesmoke;
+  color: var(--c-on-photo-text);
   margin: 20px auto;
   padding: 20px auto;
 }
 
 .footer span {
   display: block;
-  color: whitesmoke;
+  color: var(--c-on-photo-text);
   padding: 20px auto;
 }
 
@@ -733,17 +753,19 @@ input[type="submit"]:hover {
   background-color: transparent;
   border-radius: 50%;
   padding: 5px 8px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.18);
 }
 
 .social a:hover {
-  background-color: #fc036b;
+  background-color: var(--c-accent);
+  border-color: var(--c-accent);
+  color: var(--c-accent-fg);
 }
 
 .social i {
   display: inline;
   text-align: center;
-  color: whitesmoke;
+  color: var(--c-on-photo-text);
 }
 
 /* animations */
@@ -756,26 +778,26 @@ img:hover {
 }
 
 .cir_border:hover{
-    color: #fc036b
+    color: var(--c-accent)
 }
 
 
 .active {
-  border: 2px solid whitesmoke;
+  border: 2px solid var(--c-accent);
   border-radius: 20px;
-  color: #fc036b;
+  color: var(--c-accent);
   cursor: pointer;
 }
 
 .ctn:hover {
-  background: whitesmoke;
-  color: #fc036b;
-  box-shadow: 2px 2px 5px #00000056;
+  background: var(--c-accent-hover);
+  color: var(--c-accent-fg);
+  box-shadow: 2px 2px 5px var(--c-shadow);
   cursor: pointer;
 }
 
 .nav-links .ctn:hover a {
-  color: #fc036b;
+  color: var(--c-accent-fg);
 }
 
 body {
@@ -791,7 +813,8 @@ body {
 .label {
   width: 48px;
   height: 22px;
-  background-color:#111;
+  background-color: var(--c-surface-2);
+  border: 1px solid var(--c-border);
   display: flex;
   border-radius:50px;
   align-items: center;
@@ -804,7 +827,7 @@ body {
 .ball {
   width: 20px;
   height: 18px;
-  background-color: white;
+  background-color: var(--c-accent);
   position: absolute;
   top: 2px;
   left: 2px;
@@ -818,15 +841,15 @@ body {
 }
 
 .fa-moon-o {
-  color: white;
+  color: var(--c-nav-fg);
 }
 
 .fa-sun-o {
-  color: yellow;
+  color: var(--c-nav-fg);
 }
 
 .color{
-  color:white;
+  color: var(--c-text);
 }
 
 /* scroll button */
@@ -850,7 +873,7 @@ body {
 		height: 100%;
 		border-width: .8vmin .8vmin 0 0;
 		border-style: solid;
-		border-color:  #fff;
+		border-color:  var(--c-accent);
 		transition: .2s ease;
 		display: block;
 		transform-origin: 100% 0;
@@ -866,43 +889,23 @@ body {
 		height: 100%;
 		border-width: 0 .8vmin 0 0;
 		border-style: solid;
-		border-color:  #fff;
+		border-color:  var(--c-accent);
 		transform-origin: 100% 0;
 		transition:.2s ease;
 	}
 	
 	&:hover::after {
 		transform: rotate(45deg);
-		border-color:#fc036b;
+		border-color:var(--c-accent-hover);
 		height: 120%;
 	}
 	&:hover::before {
-		border-color:#fc036b;
+		border-color:var(--c-accent-hover);
 		transform: scale(.8);
 		
 	}
 	
 }
-
-/* Dark Mode Styles Scroll Button  */
-.dark .arrow {
-  &::before {
-    border-color: black; 
-  }
-
-  &:after {
-    border-color: black;
-  }
-
-  &:hover::after {
-    border-color: #fc036b;
-  }
-
-  &:hover::before {
-    border-color: #fc036b;
-  }
-}
-
 
 #quote {
   position: relative;
@@ -910,22 +913,8 @@ body {
   text-transform: uppercase;
   font-size: 2em;
   letter-spacing: 4px;
-  overflow: hidden;
-  background: linear-gradient(45deg, #fc036b, #fff, #41031d);
-  background-repeat: no-repeat;
-  background-size: 80%;
-  animation: animate 8s linear infinite;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: rgba(255, 255, 255, 0);
-}
-
-@keyframes animate {
-  0% {
-    background-position: -500%;
-  }
-  100% {
-    background-position: 500%;
-  }
+  color: var(--c-on-photo-accent);
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
 }
 
 
@@ -987,7 +976,7 @@ input[type=radio] {
   z-index: 1;
   
   img {
-    box-shadow: 0px 0px 5px 0px rgba(81, 81, 81, 0.47);
+    box-shadow: 0px 0px 5px 0px var(--c-shadow);
   }
 }
 
