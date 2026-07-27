@@ -638,7 +638,6 @@ form {
   display: flex;
   border-radius: 2em;
   align-items: center;
-  border: var(--c-accent) 0.1em solid;
   font-size: 1em;
 }
 
@@ -699,7 +698,6 @@ input[type="submit"] {
 
 input[type="submit"]:hover {
   background-color: var(--c-accent-hover);
-  color: var(--c-accent-fg);
 }
 
 .cform {
@@ -835,19 +833,15 @@ img:hover {
 }
 
 
-.active,
-.nav-current {
+/* Qualified with .nav-links li a so the colour outweighs that rule (0,2,1);
+   the bare .active / .nav-current classes alone are only (0,1,0). Both classes
+   only ever land on these anchors. */
+.nav-links li a.active,
+.nav-links li a.nav-current {
   border: 2px solid var(--c-accent);
   border-radius: 20px;
   color: var(--c-accent);
   cursor: pointer;
-}
-
-/* Needed to outweigh .nav-links li a (0,2,1); the bare classes above are only
-   (0,1,0), so without this the accent text colour loses the cascade. */
-.nav-links li a.active,
-.nav-links li a.nav-current {
-  color: var(--c-accent);
 }
 
 .ctn:hover {
@@ -855,10 +849,6 @@ img:hover {
   color: var(--c-accent-fg);
   box-shadow: 2px 2px 5px var(--c-shadow);
   cursor: pointer;
-}
-
-.nav-links .ctn:hover a {
-  color: var(--c-accent-fg);
 }
 
 body {
@@ -901,10 +891,7 @@ body {
   transform: translateX(24px);
 }
 
-.fa-moon-o {
-  color: var(--c-nav-fg);
-}
-
+.fa-moon-o,
 .fa-sun-o {
   color: var(--c-nav-fg);
 }

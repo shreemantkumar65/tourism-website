@@ -1,48 +1,31 @@
 // A click scrolls the page, which would immediately hand the indicator back to
 // updateNav(). Treat scroll events as click-initiated until they stop arriving.
 const NAV_SCROLL_SETTLE_MS = 150;
-let clickScrollInProgress = false;
-let clickScrollTimer = null;
+let clickScrollUntil = 0;
 
 function markClickScroll() {
-    clickScrollInProgress = true;
-    if (clickScrollTimer !== null) {
-        clearTimeout(clickScrollTimer);
-    }
-    clickScrollTimer = setTimeout(() => {
-        clickScrollInProgress = false;
-        clickScrollTimer = null;
-    }, NAV_SCROLL_SETTLE_MS);
+    clickScrollUntil = Date.now() + NAV_SCROLL_SETTLE_MS;
 }
 
-// Nav click indicator. Uses the themed .nav-current class instead of injecting
-// hardcoded border colours, so it follows the active theme. Delegated, and no
-// longer gated on window.screen.width, so it works at every viewport width —
-// the old gate also left removeall() undefined on desktop, which made the hero
-// "Learn more" link throw.
+// Nav click indicator, themed via the .nav-current class rather than injected
+// border colours.
 function setNavCurrent(target) {
     const link =
         typeof target === "string" ? document.querySelector(target) : target;
     if (!link) {
         return;
     }
-    document.querySelectorAll(".cir_border").forEach((el) => {
-        el.classList.remove("nav-current");
-    });
-    // .active (added by updateNav while scrolling) and .nav-current are
-    // mutually exclusive, so only one indicator is ever visible.
-    document.querySelectorAll(".nav-links li a").forEach((el) => {
-        el.classList.remove("active");
+    // .active (added by updateNav while scrolling) and .nav-current are mutually
+    // exclusive, so only one indicator is ever visible.
+    document.querySelectorAll(".nav-links a").forEach((el) => {
+        el.classList.remove("nav-current", "active");
     });
     link.classList.add("nav-current");
     markClickScroll();
 }
 
 document.addEventListener("click", (event) => {
-    const link =
-        event.target instanceof Element
-            ? event.target.closest(".nav-links a")
-            : null;
+    const link = event.target.closest?.(".nav-links a");
     if (link) {
         setNavCurrent(link);
     }
@@ -104,7 +87,7 @@ function topFunction() {
 function updateNav() {
     const navCurrent = document.querySelector(".nav-current");
     if (navCurrent) {
-        if (clickScrollInProgress) {
+        if (Date.now() < clickScrollUntil) {
             // Still the scroll the click started: keep .nav-current as the only
             // indicator and leave .active alone.
             markClickScroll();

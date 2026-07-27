@@ -47,12 +47,11 @@
                 }
 
                 if (theme === null) {
-                    theme =
+                    var prefersLight =
                         window.matchMedia &&
                         window.matchMedia("(prefers-color-scheme: light)")
-                            .matches
-                            ? "light"
-                            : "dark";
+                            .matches;
+                    theme = prefersLight ? "light" : "dark";
                 }
 
                 document.documentElement.dataset.theme = theme;
