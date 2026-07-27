@@ -474,6 +474,16 @@ section {
   background-size: cover;
   background-attachment: fixed;
   margin: 30px 0px 0px 0px;
+  /* Fallback for when the hotlinked photo above fails to load (it 301-redirects
+     as of this writing — see Risks in the theme plan). Without this, a failed
+     load leaves only the scrim's own translucent colour showing through onto
+     whatever sits behind the section, which happens to be dark enough in dark
+     mode but not in light mode, dropping the mode-invariant on-photo heading
+     text (#about-quad h1) to ~2.8:1. --c-footer is already proven dark enough
+     for on-photo text in both modes (see the footer band), so it is a safe,
+     cheap fallback here too. Declared after the shorthand `background` because
+     the shorthand resets background-color to its initial value. */
+  background-color: var(--c-footer);
 }
 
 #about_us div {
