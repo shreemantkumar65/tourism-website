@@ -11,6 +11,53 @@
         />
         <link rel="stylesheet" href="css/style.css" />
         <link rel="stylesheet" href="css/responsive.css" />
+        <!--
+            Theme bootstrap. Must stay a blocking inline script in <head>: it has to
+            resolve the mode and set data-theme before the first paint, otherwise the
+            page flashes the wrong theme. jQuery is not loaded yet, so no dependencies.
+        -->
+        <script>
+            (function () {
+                var THEMES = ["light", "dark"];
+                var KEY = "tourism_website_theme";
+                var LEGACY_KEY = "tourism_website_darkmode";
+                var theme = null;
+
+                try {
+                    var stored = localStorage.getItem(KEY);
+                    if (THEMES.indexOf(stored) !== -1) {
+                        theme = stored;
+                    } else {
+                        // The legacy toggle was inverted: darkmode "true" added
+                        // body.dark, and that class painted the LIGHT theme.
+                        var legacy = localStorage.getItem(LEGACY_KEY);
+                        if (legacy === "true") {
+                            theme = "light";
+                        } else if (legacy === "false") {
+                            theme = "dark";
+                        }
+                        if (theme !== null) {
+                            localStorage.setItem(KEY, theme);
+                            localStorage.removeItem(LEGACY_KEY);
+                        }
+                    }
+                } catch (e) {
+                    // localStorage throws in Safari private mode; fall through to
+                    // the system preference rather than aborting the bootstrap.
+                }
+
+                if (theme === null) {
+                    theme =
+                        window.matchMedia &&
+                        window.matchMedia("(prefers-color-scheme: light)")
+                            .matches
+                            ? "light"
+                            : "dark";
+                }
+
+                document.documentElement.dataset.theme = theme;
+            })();
+        </script>
         <link
             rel="apple-touch-icon"
             sizes="180x180"
@@ -70,7 +117,7 @@
                     <div>
                         <input
                             type="checkbox"
-                            class="checkbox dark"
+                            class="checkbox"
                             id="checkbox"
                         />
                         <label for="checkbox" class="label">
@@ -103,13 +150,13 @@
         <section class="events" id="events">
             <div class="container">
                 <div class="title">
-                    <h1 class="dark">Upcoming Events</h1>
+                    <h1>Upcoming Events</h1>
                     <div class="line"></div>
                 </div>
                 <div class="row">
                     <article class="card col">
                         <img class="card-img" src="./img/img1.jfif" />
-                        <h4 class="dark">Everest camp trek</h4>
+                        <h4>Everest camp trek</h4>
                         <p class="font-color">
                             Everest base camp trek is without a doubt, one of
                             the most renowned travel destinations in the world.
@@ -118,7 +165,7 @@
                     </article>
                     <article class="card col">
                         <img src="./img/img2.jfif" />
-                        <h4 class="dark">Walking holidays</h4>
+                        <h4>Walking holidays</h4>
                         <p class="font-color">
                             Join small guided group walks, enjoy a challenging
                             trek, or a luxury private guided walk which can be
@@ -128,7 +175,7 @@
                     </article>
                     <article class="card col">
                         <img src="./img/img2.jfif" />
-                        <h4 class="dark">Andaman Beaches</h4>
+                        <h4>Andaman Beaches</h4>
                         <p class="font-color">
                             Diving in Andaman Beaches is exceptional. The costal
                             belt surroundings is one of the richest coral reef

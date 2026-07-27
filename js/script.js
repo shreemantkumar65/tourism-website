@@ -43,11 +43,9 @@ $("#about").on("mouseover", function () {
     introAboutLogoTransition();
 });
 
-$("input").on("change", function () {
-    $("body").toggleClass("blue");
-});
-
-// Light/Dark toggle
+// Light/Dark toggle. The mode itself is resolved by the inline bootstrap in
+// index.html <head> before first paint; this file only syncs the checkbox with
+// the already-set attribute and applies/persists later changes.
 const checkbox = document.getElementById("checkbox");
 
 function introAboutLogoTransition() {
@@ -55,23 +53,20 @@ function introAboutLogoTransition() {
     $("#about-quad").css("opacity", "1");
 }
 
-function checkDarkMode() {
-    if (
-        localStorage.getItem("tourism_website_darkmode") !== null &&
-        localStorage.getItem("tourism_website_darkmode") === "true"
-    ) {
-        document.body.classList.add("dark");
-        checkbox.checked = true;
-    }
-}
-checkDarkMode();
+if (checkbox) {
+    checkbox.checked = document.documentElement.dataset.theme === "light";
 
-checkbox.addEventListener("change", () => {
-    document.body.classList.toggle("dark");
-    document.body.classList.contains("dark")
-        ? localStorage.setItem("tourism_website_darkmode", true)
-        : localStorage.setItem("tourism_website_darkmode", false);
-});
+    checkbox.addEventListener("change", () => {
+        const theme = checkbox.checked ? "light" : "dark";
+        document.documentElement.dataset.theme = theme;
+        try {
+            localStorage.setItem("tourism_website_theme", theme);
+        } catch (e) {
+            // Storage is unavailable (e.g. Safari private mode); the mode still
+            // applies for this page view.
+        }
+    });
+}
 
 // scroll button
 
