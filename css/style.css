@@ -475,6 +475,17 @@ section {
   color: var(--c-on-photo-accent);
 }
 
+/* Replaces an inline style on the heading. Both headings in this overlay sit on
+   the About photograph, so both take the mode-invariant on-photo colour; only
+   the non-logo one takes Montserrat (the .logo keeps its own font). */
+#about-quad h1 {
+  color: var(--c-on-photo-text);
+}
+
+#about-quad h1:not(.logo) {
+  font-family: var(--ff-montserrat);
+}
+
 /* Contributors */
 .contributors {
   display: flex;
@@ -782,7 +793,8 @@ img:hover {
 }
 
 
-.active {
+.active,
+.nav-current {
   border: 2px solid var(--c-accent);
   border-radius: 20px;
   color: var(--c-accent);

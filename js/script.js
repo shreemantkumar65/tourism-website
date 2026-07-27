@@ -1,43 +1,52 @@
-if (window.screen.width <= 1130) {
-    function removeall() {
-        $(".cir_border").css("border", "none");
+// A click scrolls the page, which would immediately hand the indicator back to
+// updateNav(). Treat scroll events as click-initiated until they stop arriving.
+const NAV_SCROLL_SETTLE_MS = 150;
+let clickScrollInProgress = false;
+let clickScrollTimer = null;
+
+function markClickScroll() {
+    clickScrollInProgress = true;
+    if (clickScrollTimer !== null) {
+        clearTimeout(clickScrollTimer);
     }
-    $("#sec").on("click", function () {
-        removeall();
-        $("#sec").css("border", "2px solid whitesmoke");
-        $("#sec").css("border-radius", "20px");
-    });
-    $("#pri").on("click", function () {
-        removeall();
-        $("#pri").css("border", "2px solid whitesmoke");
-        $("#pri").css("border-radius", "20px");
-    });
-    $("#tri").on("click", function () {
-        removeall();
-        $("#tri").css("border", "2px solid whitesmoke");
-        $("#tri").css("border-radius", "20px");
-    });
-    $("#quad").on("click", function () {
-        removeall();
-        $("#quad").css("border", "2px solid whitesmoke");
-        $("#quad").css("border-radius", "20px");
-    });
-    $("#quint").on("click", function () {
-        removeall();
-        $("#quint").css("border", "2px solid whitesmoke");
-        $("#quint").css("border-radius", "20px");
-    });
-    $("#hex").on("click", function () {
-        removeall();
-        $("#hex").css("border", "2px solid whitesmoke");
-        $("#hex").css("border-radius", "20px");
-    });
-    $("#hept").on("click", function () {
-        removeall();
-        $("#hept").css("border", "2px solid whitesmoke");
-        $("#hept").css("border-radius", "20px");
-    });
+    clickScrollTimer = setTimeout(() => {
+        clickScrollInProgress = false;
+        clickScrollTimer = null;
+    }, NAV_SCROLL_SETTLE_MS);
 }
+
+// Nav click indicator. Uses the themed .nav-current class instead of injecting
+// hardcoded border colours, so it follows the active theme. Delegated, and no
+// longer gated on window.screen.width, so it works at every viewport width —
+// the old gate also left removeall() undefined on desktop, which made the hero
+// "Learn more" link throw.
+function setNavCurrent(target) {
+    const link =
+        typeof target === "string" ? document.querySelector(target) : target;
+    if (!link) {
+        return;
+    }
+    document.querySelectorAll(".cir_border").forEach((el) => {
+        el.classList.remove("nav-current");
+    });
+    // .active (added by updateNav while scrolling) and .nav-current are
+    // mutually exclusive, so only one indicator is ever visible.
+    document.querySelectorAll(".nav-links li a").forEach((el) => {
+        el.classList.remove("active");
+    });
+    link.classList.add("nav-current");
+    markClickScroll();
+}
+
+document.addEventListener("click", (event) => {
+    const link =
+        event.target instanceof Element
+            ? event.target.closest(".nav-links a")
+            : null;
+    if (link) {
+        setNavCurrent(link);
+    }
+});
 
 $("#about").on("mouseover", function () {
     introAboutLogoTransition();
@@ -93,6 +102,18 @@ function topFunction() {
 
 // Update Navbar While Scrolling
 function updateNav() {
+    const navCurrent = document.querySelector(".nav-current");
+    if (navCurrent) {
+        if (clickScrollInProgress) {
+            // Still the scroll the click started: keep .nav-current as the only
+            // indicator and leave .active alone.
+            markClickScroll();
+            return;
+        }
+        // The user scrolled without clicking, so the click indicator is stale.
+        navCurrent.classList.remove("nav-current");
+    }
+
     const sections = document.querySelectorAll("section");
     const navLinks = document.querySelectorAll(".nav-links li a");
 
