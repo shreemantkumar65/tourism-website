@@ -96,16 +96,9 @@ ul {
 }
 
 span {
-  color: #7c7c7c;
+  color: var(--c-muted);
   padding: 0px 40px;
 }
-
-/* .active {
-  color: #fc036b;
-  border-radius: 20px;
-  background: whitesmoke;
-  font-weight: bold;
-} */
 
 body,
 html {
@@ -126,7 +119,7 @@ html {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: gray;
+  background: var(--c-muted);
   border-radius: 10px;
 }
 
@@ -136,7 +129,7 @@ html {
   position: fixed;
   top: 0;
   left: 0;
-  background: rgba(0, 0, 0, 0.2);
+  background: var(--c-nav-bg);
   backdrop-filter: saturate(180%) blur(10px);
   display: flex;
   width: 100%;
@@ -144,7 +137,8 @@ html {
   align-items: center;
   padding: 12px 5px;
   z-index: 10;
-  color: whitesmoke;
+  color: var(--c-nav-fg);
+  border-bottom: 1px solid var(--c-nav-border);
 }
 
 .logo {
@@ -154,7 +148,7 @@ html {
   letter-spacing: 0.4rem;
   padding: 0 1.2rem;
   font-weight: 300;
-  color: rgb(254, 252, 252); 
+  color: var(--c-nav-fg); 
   
   
 }
@@ -172,14 +166,14 @@ html {
 }
 
 .nav-links li a {
-  color: white;
+  color: var(--c-nav-fg);
   cursor: pointer;
 }
 
 .cir_border {
   padding: 6px 20px;
   font-weight: bold;
-  border: 2px hidden whitesmoke;
+  border: 2px solid transparent;
   border-radius: 20px;
   margin: 0px -10px;
 }
@@ -187,7 +181,8 @@ html {
 header {
   width: 100vw;
   height: 100vh;
-  background-image: url("../img/bg.png");
+  background-image: linear-gradient(var(--c-scrim), var(--c-scrim)),
+    url("../img/bg.png");
   background-position: bottom;
   background-attachment: fixed;
   background-size: cover;
@@ -199,7 +194,7 @@ header {
 .header-content {
   font-family: var(--ff-lora);
   letter-spacing: 0.5rem;
-  color: whitesmoke;
+  color: var(--c-on-photo-text);
   text-align: center;
   z-index: 1;
   padding: 4rem;
@@ -217,15 +212,22 @@ header {
 .line {
   width: 150px;
   height: 4px;
-  background: #fc036b;
+  background: var(--c-accent);
   margin: 10px auto;
   border-radius: 5px;
+}
+
+.header-content .line,
+.explore-content .line {
+  background: var(--c-on-photo-accent);
 }
 
 .header-content h1 {
   font-size: 7vmin;
   margin-top: 50px;
   margin-bottom: 30px;
+  color: var(--c-on-photo-heading);
+  text-shadow: 0 3px 18px rgba(0, 0, 0, 0.5);
 }
 
 .ctn {
@@ -233,9 +235,15 @@ header {
   font-size: var(--fs-links-btns);
   font-weight: 700;
   padding: 13px 50px;
-  background: #fc036b;
+  background: var(--c-accent);
   border-radius: 30px;
-  color: whitesmoke;
+  color: var(--c-accent-fg);
+}
+
+.header-content .ctn,
+.explore-content .ctn {
+  background: var(--c-on-photo-accent);
+  color: var(--c-accent-fg);
 }
 
 .menu-btn {
@@ -294,14 +302,14 @@ section {
 }
 
 .col p {
-  color: #7c7c7c;
+  color: var(--c-muted);
   padding: 0px 40px;
   font-size: var(--fs-paragraphs);
   font-family: var(--ff-roboto);
 }
 
 .col > p {
-  color: #7c7c7c;
+  color: var(--c-muted);
   padding: 0;
   line-height: 1.5;
   text-align: center;
@@ -316,7 +324,8 @@ section {
 .explore {
   width: 100%;
   height: 100vh;
-  background-image: url(../img/bg2.png);
+  background-image: linear-gradient(var(--c-scrim), var(--c-scrim)),
+    url(../img/bg2.png);
   background-attachment: fixed;
   background-position: center;
   background-size: cover;
@@ -327,7 +336,7 @@ section {
 
 .explore-content {
   font-family: var(--ff-lora);
-  color: whitesmoke;
+  color: var(--c-on-photo-text);
   display: flex;
   align-items: center;
   flex-direction: column;
@@ -344,7 +353,7 @@ section {
   inset: 0;
   z-index: -1;
   display: block;
-  background: rgba(0, 0, 0, 0.2);
+  background: var(--c-glass);
   backdrop-filter: blur(2.5px);
   border-radius: 0.5rem;
 }
@@ -361,7 +370,7 @@ section {
 }
 
 .explore-content p {
-  color: rgb(221, 221, 221);
+  color: var(--c-on-photo-body);
   max-width: 65ch;
   line-height: 1.5;
   text-align: left;
