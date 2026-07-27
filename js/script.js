@@ -1,53 +1,43 @@
-if (window.screen.width <= 1130) {
-    function removeall() {
-        $(".cir_border").css("border", "none");
-    }
-    $("#sec").on("click", function () {
-        removeall();
-        $("#sec").css("border", "2px solid whitesmoke");
-        $("#sec").css("border-radius", "20px");
-    });
-    $("#pri").on("click", function () {
-        removeall();
-        $("#pri").css("border", "2px solid whitesmoke");
-        $("#pri").css("border-radius", "20px");
-    });
-    $("#tri").on("click", function () {
-        removeall();
-        $("#tri").css("border", "2px solid whitesmoke");
-        $("#tri").css("border-radius", "20px");
-    });
-    $("#quad").on("click", function () {
-        removeall();
-        $("#quad").css("border", "2px solid whitesmoke");
-        $("#quad").css("border-radius", "20px");
-    });
-    $("#quint").on("click", function () {
-        removeall();
-        $("#quint").css("border", "2px solid whitesmoke");
-        $("#quint").css("border-radius", "20px");
-    });
-    $("#hex").on("click", function () {
-        removeall();
-        $("#hex").css("border", "2px solid whitesmoke");
-        $("#hex").css("border-radius", "20px");
-    });
-    $("#hept").on("click", function () {
-        removeall();
-        $("#hept").css("border", "2px solid whitesmoke");
-        $("#hept").css("border-radius", "20px");
-    });
+// A click scrolls the page, which would immediately hand the indicator back to
+// updateNav(). Treat scroll events as click-initiated until they stop arriving.
+const NAV_SCROLL_SETTLE_MS = 150;
+let clickScrollUntil = 0;
+
+function markClickScroll() {
+    clickScrollUntil = Date.now() + NAV_SCROLL_SETTLE_MS;
 }
+
+// Nav click indicator, themed via the .nav-current class rather than injected
+// border colours.
+function setNavCurrent(target) {
+    const link =
+        typeof target === "string" ? document.querySelector(target) : target;
+    if (!link) {
+        return;
+    }
+    // .active (added by updateNav while scrolling) and .nav-current are mutually
+    // exclusive, so only one indicator is ever visible.
+    document.querySelectorAll(".nav-links a").forEach((el) => {
+        el.classList.remove("nav-current", "active");
+    });
+    link.classList.add("nav-current");
+    markClickScroll();
+}
+
+document.addEventListener("click", (event) => {
+    const link = event.target.closest?.(".nav-links a");
+    if (link) {
+        setNavCurrent(link);
+    }
+});
 
 $("#about").on("mouseover", function () {
     introAboutLogoTransition();
 });
 
-$("input").on("change", function () {
-    $("body").toggleClass("blue");
-});
-
-// Light/Dark toggle
+// Light/Dark toggle. The mode itself is resolved by the inline bootstrap in
+// index.html <head> before first paint; this file only syncs the checkbox with
+// the already-set attribute and applies/persists later changes.
 const checkbox = document.getElementById("checkbox");
 
 function introAboutLogoTransition() {
@@ -55,23 +45,20 @@ function introAboutLogoTransition() {
     $("#about-quad").css("opacity", "1");
 }
 
-function checkDarkMode() {
-    if (
-        localStorage.getItem("tourism_website_darkmode") !== null &&
-        localStorage.getItem("tourism_website_darkmode") === "true"
-    ) {
-        document.body.classList.add("dark");
-        checkbox.checked = true;
-    }
-}
-checkDarkMode();
+if (checkbox) {
+    checkbox.checked = document.documentElement.dataset.theme === "light";
 
-checkbox.addEventListener("change", () => {
-    document.body.classList.toggle("dark");
-    document.body.classList.contains("dark")
-        ? localStorage.setItem("tourism_website_darkmode", true)
-        : localStorage.setItem("tourism_website_darkmode", false);
-});
+    checkbox.addEventListener("change", () => {
+        const theme = checkbox.checked ? "light" : "dark";
+        document.documentElement.dataset.theme = theme;
+        try {
+            localStorage.setItem("tourism_website_theme", theme);
+        } catch (e) {
+            // Storage is unavailable (e.g. Safari private mode); the mode still
+            // applies for this page view.
+        }
+    });
+}
 
 // scroll button
 
@@ -98,6 +85,18 @@ function topFunction() {
 
 // Update Navbar While Scrolling
 function updateNav() {
+    const navCurrent = document.querySelector(".nav-current");
+    if (navCurrent) {
+        if (Date.now() < clickScrollUntil) {
+            // Still the scroll the click started: keep .nav-current as the only
+            // indicator and leave .active alone.
+            markClickScroll();
+            return;
+        }
+        // The user scrolled without clicking, so the click indicator is stale.
+        navCurrent.classList.remove("nav-current");
+    }
+
     const sections = document.querySelectorAll("section");
     const navLinks = document.querySelectorAll(".nav-links li a");
 

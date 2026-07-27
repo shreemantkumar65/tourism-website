@@ -18,6 +18,78 @@
   --ff-rubik-dirt: "Rubik Dirt", cursive;
   --fs-paragraphs: calc(0.8rem + 0.35vw);
   --fs-links-btns: calc(0.65rem + 0.5vw);
+
+  /* Colors — Trailhead palette, dark mode (the default when the visitor has
+     no stored choice and no system preference). The light mode overrides live
+     in the html[data-theme="light"] block below. */
+  --c-bg: #0b1410;
+  --c-surface: #14211b;
+  --c-surface-2: #1b2c24;
+  --c-text: #f2efe6;
+  --c-muted: #a8b3a9;
+  --c-accent: #e4703a;
+  --c-accent-hover: #f2894f;
+  --c-accent-fg: #0b1410;
+  --c-border: #2a3b32;
+  --c-glass: rgba(11, 20, 16, 0.55);
+  --c-scrim: rgba(11, 20, 16, 0.55);
+  --c-footer: #101b16;
+  --c-on-photo-accent: #e4703a;
+  --c-nav-bg: rgba(11, 20, 16, 0.62);
+  --c-nav-fg: #f2efe6;
+  --c-nav-border: rgba(255, 255, 255, 0.09);
+  /* img/mountain.png (~#c8c8c8) and img/menu-btn.png (#ffffff) are pale rasters
+     with no themed variant. They read correctly on the dark navbar as-is, so no
+     filter here; the light block inverts them to follow --c-nav-fg. */
+  --c-nav-icon-filter: none;
+
+  /* Mode-invariant colors: these sit over photographs that are scrimmed dark
+     in both modes, so they must not flip with the theme. */
+  --c-on-photo-text: #f5f5f5;
+  --c-on-photo-heading: #ffffff;
+  --c-on-photo-body: rgba(255, 255, 255, 0.86);
+  --c-shadow: rgba(0, 0, 0, 0.28);
+  /* Foreground for a CTA filled with --c-on-photo-accent. Mode-invariant like
+     the other --c-on-photo-* roles: on-photo-accent is a warm mid-tone orange in
+     BOTH modes (#e4703a dark / #f2894f light), so the label needs a dark
+     foreground either way. Using --c-accent-fg here would resolve to #ffffff in
+     light mode, which is only 2.48:1 on #f2894f. This value is 5.95:1 on the
+     dark-mode fill and 7.55:1 on the light-mode fill. */
+  --c-on-photo-accent-fg: #0b1410;
+  /* Plate behind on-photo hero copy. The scrim alone cannot carry #quote past
+     3:1 where the glyphs cross the bright snowfield in img/bg.png without
+     flattening the photograph, so the hero copy gets the same translucent plate
+     treatment .explore-content already uses. Mode-invariant for the same reason
+     as the tokens above. Pixel-sampled under the actual glyphs at 1600px with
+     this plate and the scrim values above, worst case: #quote 4.23:1 dark /
+     4.77:1 light, hero h1 12.81:1 dark / 11.07:1 light. */
+  --c-on-photo-plate: rgba(11, 20, 16, 0.62);
+
+  /* Aliases: load-bearing roles that must keep >=3:1 contrast, so they never
+     use --c-border (which is a decorative hairline only). */
+  --c-control-fill: var(--c-surface-2);
+  --c-control-border: var(--c-muted);
+  --c-focus-ring: var(--c-accent);
+}
+
+html[data-theme="light"] {
+  --c-bg: #f7f4ec;
+  --c-surface: #ffffff;
+  --c-surface-2: #efebdf;
+  --c-text: #14211b;
+  --c-muted: #5c6b5f;
+  --c-accent: #b4531f;
+  --c-accent-hover: #94410f;
+  --c-accent-fg: #ffffff;
+  --c-border: #ded8c8;
+  --c-glass: rgba(20, 33, 27, 0.42);
+  --c-scrim: rgba(20, 33, 27, 0.45);
+  --c-footer: #14211b;
+  --c-on-photo-accent: #f2894f;
+  --c-nav-bg: rgba(247, 244, 236, 0.82);
+  --c-nav-fg: #14211b;
+  --c-nav-border: #ded8c8;
+  --c-nav-icon-filter: invert(1);
 }
 
 /* Global */
@@ -44,16 +116,9 @@ ul {
 }
 
 span {
-  color: #7c7c7c;
+  color: var(--c-muted);
   padding: 0px 40px;
 }
-
-/* .active {
-  color: #fc036b;
-  border-radius: 20px;
-  background: whitesmoke;
-  font-weight: bold;
-} */
 
 body,
 html {
@@ -74,7 +139,7 @@ html {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: gray;
+  background: var(--c-muted);
   border-radius: 10px;
 }
 
@@ -84,7 +149,7 @@ html {
   position: fixed;
   top: 0;
   left: 0;
-  background: rgba(0, 0, 0, 0.2);
+  background: var(--c-nav-bg);
   backdrop-filter: saturate(180%) blur(10px);
   display: flex;
   width: 100%;
@@ -92,7 +157,8 @@ html {
   align-items: center;
   padding: 12px 5px;
   z-index: 10;
-  color: whitesmoke;
+  color: var(--c-nav-fg);
+  border-bottom: 1px solid var(--c-nav-border);
 }
 
 .logo {
@@ -102,7 +168,7 @@ html {
   letter-spacing: 0.4rem;
   padding: 0 1.2rem;
   font-weight: 300;
-  color: rgb(254, 252, 252); 
+  color: var(--c-nav-fg); 
   
   
 }
@@ -120,14 +186,14 @@ html {
 }
 
 .nav-links li a {
-  color: white;
+  color: var(--c-nav-fg);
   cursor: pointer;
 }
 
 .cir_border {
   padding: 6px 20px;
   font-weight: bold;
-  border: 2px hidden whitesmoke;
+  border: 2px solid transparent;
   border-radius: 20px;
   margin: 0px -10px;
 }
@@ -135,7 +201,8 @@ html {
 header {
   width: 100vw;
   height: 100vh;
-  background-image: url("../img/bg.png");
+  background-image: linear-gradient(var(--c-scrim), var(--c-scrim)),
+    url("../img/bg.png");
   background-position: bottom;
   background-attachment: fixed;
   background-size: cover;
@@ -147,11 +214,23 @@ header {
 .header-content {
   font-family: var(--ff-lora);
   letter-spacing: 0.5rem;
-  color: whitesmoke;
+  color: var(--c-on-photo-text);
   text-align: center;
+  position: relative;
   z-index: 1;
   padding: 4rem;
   margin-bottom: 150px;
+}
+
+.header-content::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  display: block;
+  background: var(--c-on-photo-plate);
+  backdrop-filter: blur(2.5px);
+  border-radius: 0.5rem;
 }
 
 .header-content a {
@@ -165,15 +244,22 @@ header {
 .line {
   width: 150px;
   height: 4px;
-  background: #fc036b;
+  background: var(--c-accent);
   margin: 10px auto;
   border-radius: 5px;
+}
+
+.header-content .line,
+.explore-content .line {
+  background: var(--c-on-photo-accent);
 }
 
 .header-content h1 {
   font-size: 7vmin;
   margin-top: 50px;
   margin-bottom: 30px;
+  color: var(--c-on-photo-heading);
+  text-shadow: 0 3px 18px rgba(0, 0, 0, 0.5);
 }
 
 .ctn {
@@ -181,9 +267,20 @@ header {
   font-size: var(--fs-links-btns);
   font-weight: 700;
   padding: 13px 50px;
-  background: #fc036b;
+  background: var(--c-accent);
   border-radius: 30px;
-  color: whitesmoke;
+  color: var(--c-accent-fg);
+}
+
+.header-content .ctn,
+.explore-content .ctn {
+  background: var(--c-on-photo-accent);
+  color: var(--c-on-photo-accent-fg);
+}
+
+.navbar .img2,
+.menu-btn {
+  filter: var(--c-nav-icon-filter);
 }
 
 .menu-btn {
@@ -242,14 +339,14 @@ section {
 }
 
 .col p {
-  color: #7c7c7c;
+  color: var(--c-muted);
   padding: 0px 40px;
   font-size: var(--fs-paragraphs);
   font-family: var(--ff-roboto);
 }
 
 .col > p {
-  color: #7c7c7c;
+  color: var(--c-muted);
   padding: 0;
   line-height: 1.5;
   text-align: center;
@@ -264,7 +361,8 @@ section {
 .explore {
   width: 100%;
   height: 100vh;
-  background-image: url(../img/bg2.png);
+  background-image: linear-gradient(var(--c-scrim), var(--c-scrim)),
+    url(../img/bg2.png);
   background-attachment: fixed;
   background-position: center;
   background-size: cover;
@@ -275,7 +373,7 @@ section {
 
 .explore-content {
   font-family: var(--ff-lora);
-  color: whitesmoke;
+  color: var(--c-on-photo-text);
   display: flex;
   align-items: center;
   flex-direction: column;
@@ -292,7 +390,7 @@ section {
   inset: 0;
   z-index: -1;
   display: block;
-  background: rgba(0, 0, 0, 0.2);
+  background: var(--c-glass);
   backdrop-filter: blur(2.5px);
   border-radius: 0.5rem;
 }
@@ -309,7 +407,7 @@ section {
 }
 
 .explore-content p {
-  color: rgb(221, 221, 221);
+  color: var(--c-on-photo-body);
   max-width: 65ch;
   line-height: 1.5;
   text-align: left;
@@ -368,13 +466,24 @@ section {
 }
 
 #about_us {
-  background: url("https://awe365.com/wp-content/uploads/2013/07/adventure-sports-hang-gliding-flickrcc-image-by-Steve-Slater.jpg");
+  background: linear-gradient(var(--c-scrim), var(--c-scrim)),
+    url("https://awe365.com/wp-content/uploads/2013/07/adventure-sports-hang-gliding-flickrcc-image-by-Steve-Slater.jpg");
   width: 100%;
   height: 630px;
   background-repeat: no-repeat;
   background-size: cover;
   background-attachment: fixed;
   margin: 30px 0px 0px 0px;
+  /* Fallback for when the hotlinked photo above fails to load (it 301-redirects
+     as of this writing — see Risks in the theme plan). Without this, a failed
+     load leaves only the scrim's own translucent colour showing through onto
+     whatever sits behind the section, which happens to be dark enough in dark
+     mode but not in light mode, dropping the mode-invariant on-photo heading
+     text (#about-quad h1) to ~2.8:1. --c-footer is already proven dark enough
+     for on-photo text in both modes (see the footer band), so it is a safe,
+     cheap fallback here too. Declared after the shorthand `background` because
+     the shorthand resets background-color to its initial value. */
+  background-color: var(--c-footer);
 }
 
 #about_us div {
@@ -400,7 +509,7 @@ section {
 
 #about_us p {
   width: 43em;
-  color: white;
+  color: var(--c-on-photo-text);
   text-align: justify;
   padding-top: 14em;
   font-family: "Work Sans", sans-serif;
@@ -410,7 +519,18 @@ section {
 #about_us p::first-letter {
   padding-left: 47px;
   font-size: 55px;
-  color: #fc036b;
+  color: var(--c-on-photo-accent);
+}
+
+/* Replaces an inline style on the heading. Both headings in this overlay sit on
+   the About photograph, so both take the mode-invariant on-photo colour; only
+   the non-logo one takes Montserrat (the .logo keeps its own font). */
+#about-quad h1 {
+  color: var(--c-on-photo-text);
+}
+
+#about-quad h1:not(.logo) {
+  font-family: var(--ff-montserrat);
 }
 
 /* Contributors */
@@ -423,14 +543,15 @@ section {
   flex-wrap: wrap;
   width: 100%;
   min-height: 100vh;
-  background-color: #000;
+  background-color: var(--c-bg);
   font-family: "Montserrat", sans-serif;
 }
 
 .concard {
-  background-color: #ffff;
+  background-color: var(--c-surface);
+  border: 1px solid var(--c-border);
   padding: 0.2em 0.5em;
-  color: #222;
+  color: var(--c-text);
   height: 12em;
   width: 10em;
   border-radius: 5px;
@@ -441,9 +562,9 @@ section {
   justify-content: center;
 }
 .concard:hover {
-  background-color: #fb036b;
-  border-bottom: 5px solid #fff;
-  color: #fff;
+  background-color: var(--c-accent);
+  border-bottom: 5px solid var(--c-accent-hover);
+  color: var(--c-accent-fg);
   transform: translateY(-7.5px);
   transition: background-color 0.5s ease, transform 1s ease,
     border-bottom 0.5s ease 0.2s;
@@ -469,7 +590,7 @@ section {
 }
 .logolink img {
   border-radius: 100%;
-  background-color: #ffff;
+  background-color: var(--c-surface);
 }
 .logolink .github-logo {
   width: 100%;
@@ -504,13 +625,13 @@ form {
 .cbox-line {
   width: 20%;
   height: 0.2em;
-  background-color: #fb036b;
+  background-color: var(--c-accent);
   margin-bottom: 3em;
   margin-top: 1em;
 }
 
 .c_boxx a p {
-  color: white;
+  color: var(--c-accent-fg);
   font-size: 1em;
   font-weight: 100;
   padding: 1rem;
@@ -521,19 +642,18 @@ form {
   padding: 1em;
   margin-bottom: 2em;
   padding-left: 2em;
-  border: 0.1em solid #fc036b;
-  background-color: #fc036b;
-  color: white;
+  border: 0.1em solid var(--c-accent);
+  background-color: var(--c-accent);
+  color: var(--c-accent-fg);
   display: flex;
   border-radius: 2em;
   align-items: center;
-  border: #fc036b 0.1em solid;
   font-size: 1em;
 }
 
 .c_boxx a:hover {
-  background-color: white;
-  color: #fc036b;
+  background-color: var(--c-surface);
+  color: var(--c-accent-hover);
   transition: all 0.5s ease;
 }
 
@@ -548,9 +668,26 @@ select,
 textarea {
   width: 100%;
   padding: 12px;
-  border: 1px solid #ccc;
+  border: 1px solid var(--c-control-border);
   border-radius: 4px;
   resize: vertical;
+  background-color: var(--c-control-fill);
+  color: var(--c-text);
+}
+
+input[type="text"]::placeholder,
+textarea::placeholder {
+  color: var(--c-muted);
+}
+
+input[type="text"]:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+input[type="submit"]:focus-visible,
+.ctn:focus-visible,
+.nav-links li a:focus-visible {
+  outline: 2px solid var(--c-focus-ring);
+  outline-offset: 2px;
 }
 
 label {
@@ -559,10 +696,10 @@ label {
 }
 
 input[type="submit"] {
-  background-color: #fc036b;
-  color: whitesmoke;
+  background-color: var(--c-accent);
+  color: var(--c-accent-fg);
   padding: 12px 50px;
-  border: 2px solid #fc036b;
+  border: 2px solid var(--c-accent);
   border-radius: 100vmax;
   cursor: pointer;
   font-family: var(--ff-montserrat);
@@ -570,12 +707,11 @@ input[type="submit"] {
 }
 
 input[type="submit"]:hover {
-  background-color: whitesmoke;
-  color: #fc036b;
+  background-color: var(--c-accent-hover);
 }
 
 .cform {
-  background-color: #222;
+  background-color: var(--c-surface);
   padding: 1em;
   border-radius: 0.5rem;
 }
@@ -600,7 +736,7 @@ input[type="submit"]:hover {
   width: 20%;
   display: block;
   height: 1em;
-  border-bottom: 3px solid #fc036b;
+  border-bottom: 3px solid var(--c-accent);
 }
 
 .ccol-left {
@@ -632,7 +768,7 @@ input[type="submit"]:hover {
 
 .crow-s {
   margin: 1em;
-  color: #fc036b;
+  color: var(--c-accent);
 }
 
 /* footer */
@@ -641,19 +777,20 @@ input[type="submit"]:hover {
   min-height: 100px;
   padding: 20px 80px;
   margin: 0;
-  background: #222;
+  background: var(--c-footer);
   text-align: center;
+  border-top: 1px solid var(--c-border);
 }
 
 .footer p {
-  color: whitesmoke;
+  color: var(--c-on-photo-text);
   margin: 20px auto;
   padding: 20px auto;
 }
 
 .footer span {
   display: block;
-  color: whitesmoke;
+  color: var(--c-on-photo-text);
   padding: 20px auto;
 }
 
@@ -672,17 +809,24 @@ input[type="submit"]:hover {
   background-color: transparent;
   border-radius: 50%;
   padding: 5px 8px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.18);
 }
 
 .social a:hover {
-  background-color: #fc036b;
+  background-color: var(--c-accent);
+  border-color: var(--c-accent);
+}
+
+/* Set on the icon, not just the anchor: .social i declares its own colour, so an
+   inherited hover colour on the anchor would never reach the glyph. */
+.social a:hover i {
+  color: var(--c-accent-fg);
 }
 
 .social i {
   display: inline;
   text-align: center;
-  color: whitesmoke;
+  color: var(--c-on-photo-text);
 }
 
 /* animations */
@@ -695,36 +839,31 @@ img:hover {
 }
 
 .cir_border:hover{
-    color: #fc036b
+    color: var(--c-accent)
 }
 
 
-.active {
-  border: 2px solid whitesmoke;
+/* Qualified with .nav-links li a so the colour outweighs that rule (0,2,1);
+   the bare .active / .nav-current classes alone are only (0,1,0). Both classes
+   only ever land on these anchors. */
+.nav-links li a.active,
+.nav-links li a.nav-current {
+  border: 2px solid var(--c-accent);
   border-radius: 20px;
-  color: #fc036b;
+  color: var(--c-accent);
   cursor: pointer;
 }
 
 .ctn:hover {
-  background: whitesmoke;
-  color: #fc036b;
-  box-shadow: 2px 2px 5px #00000056;
+  background: var(--c-accent-hover);
+  color: var(--c-accent-fg);
+  box-shadow: 2px 2px 5px var(--c-shadow);
   cursor: pointer;
 }
 
-.nav-links .ctn:hover a {
-  color: #fc036b;
-}
-
 body {
- background-color: black;
-  color: white;
-}
-
-body.dark{
-  background-color: white;
-  color: black;
+ background-color: var(--c-bg);
+  color: var(--c-text);
 }
 
 .checkbox {
@@ -735,7 +874,8 @@ body.dark{
 .label {
   width: 48px;
   height: 22px;
-  background-color:#111;
+  background-color: var(--c-surface-2);
+  border: 1px solid var(--c-border);
   display: flex;
   border-radius:50px;
   align-items: center;
@@ -748,7 +888,7 @@ body.dark{
 .ball {
   width: 20px;
   height: 18px;
-  background-color: white;
+  background-color: var(--c-accent);
   position: absolute;
   top: 2px;
   left: 2px;
@@ -761,16 +901,13 @@ body.dark{
   transform: translateX(24px);
 }
 
-.fa-moon-o {
-  color: white;
-}
-
+.fa-moon-o,
 .fa-sun-o {
-  color: yellow;
+  color: var(--c-nav-fg);
 }
 
 .color{
-  color:white;
+  color: var(--c-text);
 }
 
 /* scroll button */
@@ -794,7 +931,7 @@ body.dark{
 		height: 100%;
 		border-width: .8vmin .8vmin 0 0;
 		border-style: solid;
-		border-color:  #fff;
+		border-color:  var(--c-accent);
 		transition: .2s ease;
 		display: block;
 		transform-origin: 100% 0;
@@ -810,43 +947,23 @@ body.dark{
 		height: 100%;
 		border-width: 0 .8vmin 0 0;
 		border-style: solid;
-		border-color:  #fff;
+		border-color:  var(--c-accent);
 		transform-origin: 100% 0;
 		transition:.2s ease;
 	}
 	
 	&:hover::after {
 		transform: rotate(45deg);
-		border-color:#fc036b;
+		border-color:var(--c-accent-hover);
 		height: 120%;
 	}
 	&:hover::before {
-		border-color:#fc036b;
+		border-color:var(--c-accent-hover);
 		transform: scale(.8);
 		
 	}
 	
 }
-
-/* Dark Mode Styles Scroll Button  */
-.dark .arrow {
-  &::before {
-    border-color: black; 
-  }
-
-  &:after {
-    border-color: black;
-  }
-
-  &:hover::after {
-    border-color: #fc036b;
-  }
-
-  &:hover::before {
-    border-color: #fc036b;
-  }
-}
-
 
 #quote {
   position: relative;
@@ -854,22 +971,8 @@ body.dark{
   text-transform: uppercase;
   font-size: 2em;
   letter-spacing: 4px;
-  overflow: hidden;
-  background: linear-gradient(45deg, #fc036b, #fff, #41031d);
-  background-repeat: no-repeat;
-  background-size: 80%;
-  animation: animate 8s linear infinite;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: rgba(255, 255, 255, 0);
-}
-
-@keyframes animate {
-  0% {
-    background-position: -500%;
-  }
-  100% {
-    background-position: 500%;
-  }
+  color: var(--c-on-photo-accent);
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
 }
 
 
@@ -931,7 +1034,7 @@ input[type=radio] {
   z-index: 1;
   
   img {
-    box-shadow: 0px 0px 5px 0px rgba(81, 81, 81, 0.47);
+    box-shadow: 0px 0px 5px 0px var(--c-shadow);
   }
 }
 
