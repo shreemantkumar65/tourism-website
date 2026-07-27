@@ -38,6 +38,10 @@
   --c-nav-bg: rgba(11, 20, 16, 0.62);
   --c-nav-fg: #f2efe6;
   --c-nav-border: rgba(255, 255, 255, 0.09);
+  /* img/mountain.png (~#c8c8c8) and img/menu-btn.png (#ffffff) are pale rasters
+     with no themed variant. They read correctly on the dark navbar as-is, so no
+     filter here; the light block inverts them to follow --c-nav-fg. */
+  --c-nav-icon-filter: none;
 
   /* Mode-invariant colors: these sit over photographs that are scrimmed dark
      in both modes, so they must not flip with the theme. */
@@ -45,6 +49,21 @@
   --c-on-photo-heading: #ffffff;
   --c-on-photo-body: rgba(255, 255, 255, 0.86);
   --c-shadow: rgba(0, 0, 0, 0.28);
+  /* Foreground for a CTA filled with --c-on-photo-accent. Mode-invariant like
+     the other --c-on-photo-* roles: on-photo-accent is a warm mid-tone orange in
+     BOTH modes (#e4703a dark / #f2894f light), so the label needs a dark
+     foreground either way. Using --c-accent-fg here would resolve to #ffffff in
+     light mode, which is only 2.48:1 on #f2894f. This value is 5.95:1 on the
+     dark-mode fill and 7.55:1 on the light-mode fill. */
+  --c-on-photo-accent-fg: #0b1410;
+  /* Plate behind on-photo hero copy. The scrim alone cannot carry #quote past
+     3:1 where the glyphs cross the bright snowfield in img/bg.png without
+     flattening the photograph, so the hero copy gets the same translucent plate
+     treatment .explore-content already uses. Mode-invariant for the same reason
+     as the tokens above. Pixel-sampled under the actual glyphs at 1600px with
+     this plate and the scrim values above, worst case: #quote 4.23:1 dark /
+     4.77:1 light, hero h1 12.81:1 dark / 11.07:1 light. */
+  --c-on-photo-plate: rgba(11, 20, 16, 0.62);
 
   /* Aliases: load-bearing roles that must keep >=3:1 contrast, so they never
      use --c-border (which is a decorative hairline only). */
@@ -64,12 +83,13 @@ html[data-theme="light"] {
   --c-accent-fg: #ffffff;
   --c-border: #ded8c8;
   --c-glass: rgba(20, 33, 27, 0.42);
-  --c-scrim: rgba(20, 33, 27, 0.35);
+  --c-scrim: rgba(20, 33, 27, 0.45);
   --c-footer: #14211b;
   --c-on-photo-accent: #f2894f;
   --c-nav-bg: rgba(247, 244, 236, 0.82);
   --c-nav-fg: #14211b;
   --c-nav-border: #ded8c8;
+  --c-nav-icon-filter: invert(1);
 }
 
 /* Global */
@@ -196,9 +216,21 @@ header {
   letter-spacing: 0.5rem;
   color: var(--c-on-photo-text);
   text-align: center;
+  position: relative;
   z-index: 1;
   padding: 4rem;
   margin-bottom: 150px;
+}
+
+.header-content::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  display: block;
+  background: var(--c-on-photo-plate);
+  backdrop-filter: blur(2.5px);
+  border-radius: 0.5rem;
 }
 
 .header-content a {
@@ -243,7 +275,12 @@ header {
 .header-content .ctn,
 .explore-content .ctn {
   background: var(--c-on-photo-accent);
-  color: var(--c-accent-fg);
+  color: var(--c-on-photo-accent-fg);
+}
+
+.navbar .img2,
+.menu-btn {
+  filter: var(--c-nav-icon-filter);
 }
 
 .menu-btn {
@@ -770,6 +807,11 @@ input[type="submit"]:hover {
 .social a:hover {
   background-color: var(--c-accent);
   border-color: var(--c-accent);
+}
+
+/* Set on the icon, not just the anchor: .social i declares its own colour, so an
+   inherited hover colour on the anchor would never reach the glyph. */
+.social a:hover i {
   color: var(--c-accent-fg);
 }
 
@@ -799,6 +841,13 @@ img:hover {
   border-radius: 20px;
   color: var(--c-accent);
   cursor: pointer;
+}
+
+/* Needed to outweigh .nav-links li a (0,2,1); the bare classes above are only
+   (0,1,0), so without this the accent text colour loses the cascade. */
+.nav-links li a.active,
+.nav-links li a.nav-current {
+  color: var(--c-accent);
 }
 
 .ctn:hover {
